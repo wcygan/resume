@@ -1,4 +1,4 @@
-#import "tests/fixtures/golden-resume/golden-resume-template.typ": render-resume
+#import "template.typ": render-resume
 
 #let resume-data = json("will_cygan_resume-data.json")
 

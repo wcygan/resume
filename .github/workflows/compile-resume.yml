@@ -1,4 +1,4 @@
-name: Compile Resume
+name: Build Resume
 
 on:
   push:
@@ -8,37 +8,30 @@ on:
   workflow_dispatch:
 
 jobs:
-  compile-resume:
+  build:
     runs-on: ubuntu-latest
-    
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      
+
+      - name: Install just
+        uses: extractions/setup-just@v2
+
       - name: Setup Typst
         uses: typst-community/setup-typst@v4
         with:
           typst-version: 0.14.2
 
-      - name: Install uv
-        uses: astral-sh/setup-uv@v4
-      
-      - name: Compile resume
-        run: uv run --no-project -m resume_tools.validation compile
-      
+      - name: Install Poppler
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils
+
+      - name: Build and check resume
+        run: just check
+
       - name: Upload resume artifact
         uses: actions/upload-artifact@v4
         with:
           name: will-cygan-resume
           path: will_cygan_resume.pdf
           retention-days: 30
-      
-      - name: Verify compilation
-        run: |
-          if [ -f "will_cygan_resume.pdf" ]; then
-            echo "✅ Resume compiled successfully!"
-            ls -la will_cygan_resume.pdf
-          else
-            echo "❌ Resume compilation failed!"
-            exit 1
-          fi
