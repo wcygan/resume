@@ -5,3 +5,7 @@
 
 # Typst build artifacts
 *.pdf.tmp
+
+# Nix build symlink
+result
+result-*

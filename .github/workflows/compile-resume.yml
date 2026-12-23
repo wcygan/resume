@@ -15,23 +15,17 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install just
-        uses: extractions/setup-just@v2
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@main
 
-      - name: Setup Typst
-        uses: typst-community/setup-typst@v4
-        with:
-          typst-version: 0.14.2
-
-      - name: Install Poppler
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils
-
-      - name: Build and check resume
-        run: just check
+      - name: Check and build resume
+        run: |
+          nix flake check -L
+          nix build -o result
 
       - name: Upload resume artifact
         uses: actions/upload-artifact@v4
         with:
           name: will-cygan-resume
-          path: will_cygan_resume.pdf
+          path: result/will_cygan_resume.pdf
           retention-days: 30

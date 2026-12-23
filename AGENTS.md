@@ -23,6 +23,7 @@
    before editing content.
 2. Make the narrowest truthful change in `will_cygan_resume-data.json` or
    `template.typ`.
-3. Run `just check` (compiles with Typst, verifies 1 page, checks `pdftotext`
-   output for empty text, `U+FFFD`, and section headers).
+3. Run `just compile` and `just check` (via the Nix flake: builds with Typst
+   using pinned fonts, verifies 1 page, checks `pdftotext` output for empty
+   text, `U+FFFD`, and section headers).
 4. Visually inspect `will_cygan_resume.pdf` for wrapping, clipping, and layout.
